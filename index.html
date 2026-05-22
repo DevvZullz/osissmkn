@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil OSIS Resmi</title>
+    
+    <!-- Google Fonts & Font Awesome untuk Icon -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLE WARNA --- */
+        :root {
+            --biru-gelap: #0f172a;
+            --biru-utama: #2563eb;
+            --biru-muda: #eff6ff;
+            --putih: #ffffff;
+            --abu-terang: #f8fafc;
+            --teks-gelap: #1e293b;
+            --teks-terang: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--abu-terang);
+            color: var(--teks-gelap);
+            overflow-x: hidden;
+        }
+
+        /* --- NAVBAR & NAVIGASI --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* CUSTOM: Ganti URL Gambar untuk Logo OSIS Anda */
+        .logo-img {
+            width: 45px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid var(--biru-utama);
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--biru-utama);
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--teks-terang);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--biru-utama);
+        }
+
+        /* Tombol Instagram yang bisa dicustom */
+        .ig-btn {
+            background: linear-gradient(45deg, #4f5bd5, #962fbf, #d62976, #fa7e1e);
+            color: var(--putih) !important;
+            padding: 8px 18px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: transform 0.3s !important;
+        }
+
+        .ig-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(214, 41, 118, 0.3);
+        }
+
+        /* --- SLIDING PAGES WRAPPER --- */
+        .main-wrapper {
+            display: flex;
+            width: 200vw;
+            height: 100vh;
+            padding-top: 85px;
+            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        section {
+            min-width: 100vw;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 8%;
+        }
+
+        /* --- HALAMAN BERANDA --- */
+        .hero-section {
+            background: radial-gradient(circle at top right, var(--biru-muda) 0%, var(--putih) 70%);
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            color: var(--biru-gelap);
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero-content h1 span {
+            color: var(--biru-utama);
+        }
+
+        .hero-content p {
+            color: var(--teks-terang);
+            font-size: 1.1rem;
+            margin-bottom: 35px;
+            line-height: 1.7;
+        }
+
+        .btn-primary {
+            background-color: var(--biru-utama);
+            color: var(--putih);
+            padding: 14px 32px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        /* --- HALAMAN PROFIL --- */
+        .profile-section {
+            background: var(--abu-terang);
+            flex-direction: column;
+            justify-content: flex-start;
+            overflow-y: auto;
+            padding-top: 40px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--biru-gelap);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--biru-utama);
+            border-radius: 2px;
+        }
+
+        /* Pintu Pengunci Sebelum Klik */
+        .lock-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-top: 60px;
+            width: 100%;
+        }
+
+        .lock-icon {
+            font-size: 3.5rem;
+            color: var(--biru-utama);
+            background-color: var(--biru-muda);
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-bottom: 25px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(37, 99, 235, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+        }
+
+        /* --- STRUKTUR ORGANISASI UTAMA --- */
+        .organization-chart {
+            display: none; /* Sembunyi sebelum tombol diklik */
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 40px;
+        }
+
+        /* Bagian Atas: Ketua & Wakil (Berdampingan) */
+        .leaders-row {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 50px;
+            width: 100%;
+        }
+
+        /* Bagian Bawah: Anggota (Maksimal 6 per baris) */
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr); /* Pas 6 kolom */
+            gap: 20px;
+            width: 100%;
+        }
+
+        /* --- DESAIN KARTU ANGGOTA (CARD) --- */
+        .member-card {
+            background: var(--putih);
+            border-radius: 16px;
+            padding: 24px 16px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.02);
+            border: 1px solid rgba(37, 99, 235, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .member-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(37, 99, 235, 0.08);
+            border-color: rgba(37, 99, 235, 0.2);
+        }
+
+        /* Kartu Khusus Pemimpin (Lebih Besar & Menonjol) */
+        .member-card.leader-card {
+            min-width: 260px;
+            padding: 30px 25px;
+            border-top: 5px solid var(--biru-utama);
+            background: linear-gradient(180deg, var(--putih) 0%, #fdfdff 100%);
+        }
+
+        /* Avatar / Foto */
+        .avatar {
+            width: 80px;
+            height: 80px;
+            background-color: var(--biru-muda);
+            color: var(--biru-utama);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            transition: all 0.3s;
+        }
+
+        .leader-card .avatar {
+            width: 100px;
+            height: 100px;
+            font-size: 2.2rem;
+            outline: 3px solid var(--biru-utama);
+            outline-offset: 3px;
+        }
+
+        .member-card:hover .avatar {
+            background-color: var(--biru-utama);
+            color: var(--putih);
+        }
+
+        .member-card h3 {
+            font-size: 1rem;
+            color: var(--teks-gelap);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .leader-card h3 {
+            font-size: 1.25rem;
+        }
+
+        .member-card p {
+            color: var(--biru-utama);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- RESPONSIVE UNTUK LAYAR KECIL --- */
+        @media (max-width: 1024px) {
+            .members-grid {
+                grid-template-columns: repeat(3, 1fr); /* 3 per baris di tablet */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .leaders-row {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            .members-grid {
+                grid-template-columns: repeat(2, 1fr); /* 2 per baris di HP besar */
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .members-grid {
+                grid-template-columns: 1fr; /* 1 per baris di HP kecil */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR UTAMA -->
+    <nav class="navbar">
+        <div class="logo-area">
+            <!-- CUSTOM: Silakan ganti link gambar ini dengan Logo Sekolah/OSIS Anda -->
+            <img class="logo-img" src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=100&auto=format&fit=crop" alt="Logo OSIS">
+            <span class="logo-text">OSIS SMEKDUAL</span>
+        </div>
+        <div class="nav-links">
+            <a href="#" id="nav-beranda" class="active" onclick="switchPage(0)">Beranda</a>
+            <a href="#" id="nav-profil" onclick="switchPage(1)">Profil Pengurus</a>
+            <!-- CUSTOM: Ganti link href di bawah ini dengan link Instagram OSIS Anda -->
+            <a href="https://instagram.com/osis.skensa" target="_blank" class="ig-btn">
+                <i class="fab fa-instagram"></i> @osis_smkn2lingsar
+            </a>
+        </div>
+    </nav>
+
+    <!-- WRAPPER UTAMA (Sistem Geser Samping) -->
+    <div class="main-wrapper" id="mainWrapper">
+        
+        <!-- HALAMAN 1: BERANDA -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Satu Visi, Hebat <span>Bersama.</span></h1>
+                <p>Selamat datang di portal informasi kepengurusan OSIS. Kami bergerak bersama membawa perubahan positif, menciptakan kreasi, serta menginspirasi seluruh siswa demi masa depan gemilang.</p>
+                <button class="btn-primary" onclick="switchPage(1)">Mulai Jelajahi <i class="fas fa-chevron-right" style="margin-left: 8px;"></i></button>
+            </div>
+        </section>
+
+        <!-- HALAMAN 2: PROFIL (KE SAMPING) -->
+        <section class="profile-section">
+            <div class="section-title">
+                <h2>Struktur Kepengurusan</h2>
+            </div>
+
+            <!-- Bagian sebelum diklik (Daftar Pengurus Masih Terkunci) -->
+            <div class="lock-container" id="lockContainer">
+                <div class="lock-icon">
+                    <i class="fas fa-users-viewfinder"></i>
+                </div>
+                <button class="btn-primary" onclick="revealOrganization()">Lihat Struktur Kepengurusan</button>
+            </div>
+
+            <!-- Struktur Pengurus OSIS -->
+            <div class="organization-chart" id="organizationChart">
+                
+                <!-- 1. BARIS ATAS: KETUA & WAKIL (BERDAMPINGAN) -->
+                <div class="leaders-row">
+                    <!-- Ketua Umum -->
+                    <div class="member-card leader-card">
+                        <div class="avatar"><i class="fas fa-user-tie"></i></div>
+                        <h3>Febrian Oziandi</h3>
+                        <p>Ketua Osis</p>
+                    </div>
+
+                    <!-- Wakil Ketua -->
+                    <div class="member-card leader-card">
+                        <div class="avatar"><i class="fas fa-user-friends"></i></div>
+                        <h3>Zul Kifli</h3>
+                        <p>Wakil Ketua Osis</p>
+                    </div>
+                </div>
+
+                <!-- 2. BARIS BAWAH: ANGGOTA (MAKSIMAL 6 PER BARIS) -->
+                <div class="members-grid">
+                    
+                    <!-- Anggota 1 -->
+                    <div class="member-card">
+                        <div class="avatar"><i class="fas fa-user"></i></div>
+                        <h3>Budi Santoso</h3>
+                        <p>Sekretaris 1</p>
+                    </div>
+
+                    <!-- Anggota 2 -->
+                    <div class="member-card">
+                        <div class="avatar"><i class="fas fa-user"></i></div>
+                        <h3>Riska Amelia</h3>
+                        <p>Sekretaris 2</p>
+                    </div>
+
+                    <!-- Anggota 3 -->
+                    <div class="member-card">
+                        <div class="avatar"><i class="fas fa-user"></i></div>
+                        <h3>Dewi Lestari</h3>
+                        <p>Bendahara 1</p>
+                    </div>
+
+                    <!-- Anggota 4 -->
+                    <div class="member-card">
+                        <div class="avatar"><i class="fas fa-user"></i></div>
+                        <h3>Fajar Pratama</h3>
+                        <p>Bendahara 2</p>
+                    </div>
+
+                    <!-- Anggota 5 -->
+                    <div class="member-card">
+                        <div class="avatar"><i class="fas fa-user"></i></div>
+                        <h3>Hendra Wijaya</h3>
+                        <p>Sekbid Humas</p>
+                    </div>
+
+                    <!-- Anggota 6 -->
+                    <div class="member-card">
+                        <div class="avatar"><i class="fas fa-user"></i></div>
+                        <h3>Gita Savitri</h3>
+                        <p>Sekbid IT</p>
+                    </div>
+
+                    <!-- Anggota 7 (Akan otomatis turun ke baris baru, maks 6 per baris) -->
+                    <div class="member-card">
+                        <div class="avatar"><i class="fas fa-user"></i></div>
+                        <h3>Aris Munandar</h3>
+                        <p>Sekbid Ketaqwaan</p>
+                    </div>
+
+                    <!-- Anggota 8 -->
+                    <div class="member-card">
+                        <div class="avatar"><i class="fas fa-user"></i></div>
+                        <h3>Nadia Utami</h3>
+                        <p>Sekbid Kesenian</p>
+                    </div>
+
+                    <!-- Anggota 9 -->
+                    <div class="member-card">
+                        <div class="avatar"><i class="fas fa-user"></i></div>
+                        <h3>Yusuf Habibi</h3>
+                        <p>Sekbid Olahraga</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Menggeser halaman secara horizontal (Beranda <-> Profil)
+        function switchPage(pageIndex) {
+            const wrapper = document.getElementById('mainWrapper');
+            const navBeranda = document.getElementById('nav-beranda');
+            const navProfil = document.getElementById('nav-profil');
+
+            wrapper.style.transform = `translateX(-${pageIndex * 100}vw)`;
+
+            if (pageIndex === 0) {
+                navBeranda.classList.add('active');
+                navProfil.classList.remove('active');
+            } else {
+                navBeranda.classList.remove('active');
+                navProfil.classList.add('active');
+            }
+        }
+
+        // Membuka daftar anggota setelah tombol diklik
+        function revealOrganization() {
+            const lockContainer = document.getElementById('lockContainer');
+            const organizationChart = document.getElementById('organizationChart');
+
+            lockContainer.style.display = 'none';
+            organizationChart.style.display = 'flex';
+        }
+    </script>
+
+</body>
+</html>
